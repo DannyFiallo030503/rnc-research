@@ -1,5 +1,7 @@
 # Comparación y selección tecnológica inicial
 
+La propuesta de transición del portal, PostgreSQL y Compose se detalla en el [Roadmap de migración a tres repositorios](roadmap-migracion-tres-repositorios.md). La elección del frontend queda sujeta al piloto comparativo.
+
 **Fecha de corte de la revisión:** 13 de octubre de 2026  
 **Estado:** recomendación técnica para prototipos y primeros componentes de Prácticas II; no constituye aprobación institucional ni decisión de despliegue.
 

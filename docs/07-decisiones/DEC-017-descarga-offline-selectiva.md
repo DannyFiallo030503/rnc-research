@@ -1,0 +1,29 @@
+# DEC-017 — Descarga voluntaria y selectiva para consulta sin conexión
+
+**Fecha:** 2026-12-01. **Estado:** dirección de producto indicada por el responsable del proyecto. Diseño técnico propuesto, pendiente de implementación, mediciones y validación institucional. Trazabilidad: `SRC-PRJ-046` → `EVD-757` → `Q-025`, `Q-007`, `Q-027`.
+
+## Requisitos de producto
+
+- **R-01.** El portal público ofrece por defecto la consulta completa en línea. La descarga persistente de agregados y la instalación de la PWA requieren acciones explícitas e independientes. La instalación debe informar qué recursos guarda y su tamaño estimado. Instalar la aplicación no descarga estadísticas.
+- **R-02.** Antes de descargar, mostrar qué consultas, indicadores, gráficos y filtros quedarán disponibles, el corte, la versión y fecha de publicación, los bytes estimados de transferencia y el espacio estimado. Mostrar también las dependencias que se añadirán a la selección. La edición de cobertura y las actualizaciones que impliquen otra descarga requieren confirmación.
+- **R-03.** Permitir elegir qué conservar, por ejemplo por período, territorio, grupo, indicador o tipo de visualización cuando existan combinaciones aprobadas. Mostrar el estado de descarga y permitir cancelar, actualizar y borrar la copia. Fuera de cobertura, explicar qué selección falta o que la consulta requiere conexión.
+- **R-04.** La copia debe permitir consultas nuevas dentro de la cobertura elegida durante cortes prolongados. Mostrar siempre el corte, versión y fecha del paquete usado. Una descarga incompleta no invalida una copia compatible disponible.
+- **R-05.** Las copias contienen solo agregados aprobados y recursos públicos. Excluir administración, credenciales, sesiones, microdatos y resultados restringidos. Evaluar inferencia con todas las piezas combinadas, con las respuestas en línea y con versiones anteriores. El consentimiento para almacenamiento local no autoriza divulgar información. Una revocación remota solo puede surtir efecto cuando el dispositivo vuelve a comunicarse con el servidor.
+
+## Situación observada y vía propuesta
+
+En el código inspeccionado, `rnc-web/static/js/unified-consult.js` consulta el estado de publicación y descarga automáticamente `/paquete-offline.json` cuando falta la copia o cambia su huella. Guarda un paquete activo en IndexedDB y usa un Web Worker para filtrar la copia. `service-worker.js` gestiona navegación y recursos públicos. La vista local tiene su propio renderizado. La nueva dirección cambia cómo se inicia y limita la descarga.
+
+Probar un frontend independiente con Svelte 5 y TypeScript. SvelteKit con adaptador estático es el candidato si se necesita prerenderizar las páginas informativas. Mantener Django para API, cálculo autorizado y publicación. Usar los mismos componentes de filtros, tabla y gráfico con dos fuentes explícitas de resultados, API y worker local. Limitar la lógica local a combinar o consultar resultados autorizados para cada cobertura. El contrato debe preservar denominadores, supresión y conteos de personas distintas. No derivar totales sumando categorías con solapamientos. Conservar el portal actual como referencia durante la migración.
+
+Publicar un manifiesto ligero y versionado con bloques preaprobados, compatibilidad de esquema, dependencias, tamaño de transferencia/almacenamiento y huella de integridad. Resolver la selección a bloques compartidos, deduplicar por huella y limitar descargas a los faltantes. Un gráfico puede cambiar solo la presentación. Otro puede necesitar distinta granularidad o recursos adicionales como geometría. Descargar por etapas y activar una selección completa y compatible en una única transacción de metadatos. Separar recursos de interfaz en caché de datos de consulta en IndexedDB. Cargar formatos de exportación y recursos gráficos según cobertura, incluidos de antemano cuando el usuario elija usarlos offline. Mantener el mismo origen público durante la transición o informar que una nueva ubicación requiere descargar la copia otra vez.
+
+Si una consulta en línea falla, ofrecer la copia local cuando exista, identificándola como tal. El navegador puede eliminar almacenamiento y la primera descarga requiere conectividad. Se debe recuperar la interfaz con un estado claro cuando falte la copia. Al reconectar, consultar metadatos ligeros para informar de cambios y aplicar la política de revocación de publicaciones.
+
+## Criterios para elegir e implementar
+
+Primero comparar una consulta completa sobre el mismo API, worker y paquete sintético en Svelte y en la alternativa Vue, con la web actual como referencia. En un móvil modesto con red limitada, medir por separado bytes de primera visita, tráfico al aplicar filtros, tiempo hasta poder consultar, tiempo y bytes de descarga por selección, almacenamiento y latencia del worker. Verificar que la visita normal no guarda un paquete, que una selección pequeña cuesta menos cuando sus dependencias lo permiten y que nunca se reutiliza un resultado fuera de cobertura. Incluir cierre y reapertura sin red, consulta nueva, descarga interrumpida, actualización compatible, borrado, accesibilidad y correspondencia de resultados entre API y worker. Los datos sintéticos pueden validar el flujo técnico. La exactitud de datos reales y divulgación requieren validación autorizada. Comparar también cuánto trabajo toma añadir un filtro siguiendo la documentación.
+
+Referencias técnicas: [compilador de Svelte](https://svelte.dev/docs/svelte/overview), [adaptador estático](https://svelte.dev/docs/kit/adapter-static), [service workers en SvelteKit](https://svelte.dev/docs/kit/service-workers) y [cuotas y eliminación de almacenamiento web](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria).
+
+La secuencia de implementación y los criterios de corte están en el [roadmap de migración](../06-arquitectura/roadmap-migracion-tres-repositorios.md).

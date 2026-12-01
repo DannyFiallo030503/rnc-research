@@ -1,5 +1,7 @@
 # DEC-013 — PWA exclusivamente pública y consulta offline
 
+La forma de activación y la selección del contenido offline se actualizan en [DEC-017](DEC-017-descarga-offline-selectiva.md).
+
 Fecha: 2026-10-19. Estado: dirección de producto acordada para documentar; propuesta de implementación pendiente de diseño y validación técnica/institucional.
 
 Trazabilidad: `SRC-RNC-012` → `EVD-116..117`; `SRC-TECH-026`; `Q-025`; relacionada con `DEC-011`.

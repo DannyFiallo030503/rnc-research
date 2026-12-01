@@ -33,3 +33,7 @@
 ## DEC-016 — Descargas públicas, auditoría y logs (20-10-2026)
 
 [Criterio provisional](DEC-016-registro-uso-y-auditoria.md). Consulta `SRC-PRJ-006`; evidencia `EVD-129..131`. Mantener consultas/descargas públicas sin cuenta y no añadir historial individual ni métricas persistentes mientras se define su finalidad. El explorador web aplica `no-store` y `no-referrer`; logs de infraestructura siguen pendientes de configuración. Completar y proteger la auditoría administrativa según política institucional. Q-028 abierta.
+
+## DEC-017 — Descarga voluntaria y selectiva (01-12-2026)
+
+[Requisitos y diseño propuesto](DEC-017-descarga-offline-selectiva.md). `SRC-PRJ-046` → `EVD-757`. Actualiza la activación del modo sin conexión descrita en DEC-013 y conserva su ámbito exclusivamente público.
