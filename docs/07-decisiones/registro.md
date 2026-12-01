@@ -37,3 +37,7 @@
 ## DEC-017 — Descarga voluntaria y selectiva (01-12-2026)
 
 [Requisitos y diseño propuesto](DEC-017-descarga-offline-selectiva.md). `SRC-PRJ-046` → `EVD-757`. Actualiza la activación del modo sin conexión descrita en DEC-013 y conserva su ámbito exclusivamente público.
+
+## DEC-018 — Frontend público con Svelte 5 y TypeScript
+
+[Decisión y evidencia del piloto](DEC-018-svelte-frontend-publico.md). `SRC-PRJ-047` → `EVD-758`.

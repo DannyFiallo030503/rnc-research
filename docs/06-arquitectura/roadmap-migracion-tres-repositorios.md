@@ -1,6 +1,6 @@
 # Roadmap de migración del sitio web del RNC
 
-**Estado al 1 de diciembre de 2026.** Plan técnico previo a la migración. Repositorios confirmados por el responsable. Svelte y PostgreSQL son candidatos propuestos, sujetos a los criterios de salida. El acceso institucional, la política de divulgación y las mediciones siguen pendientes. Este plan no cambia el alcance académico ni autoriza publicar o mover datos reales.
+**Estado al 1 de diciembre de 2026.** Plan técnico previo a la migración. Repositorios confirmados por el responsable. Svelte 5 con TypeScript fue elegido para el portal público en [DEC-018](../07-decisiones/DEC-018-svelte-frontend-publico.md). PostgreSQL sigue sujeto a los criterios de salida. El acceso institucional, la política de divulgación y las mediciones siguen pendientes. Este plan no cambia el alcance académico ni autoriza publicar o mover datos reales.
 
 ## Inventario verificado
 
@@ -19,7 +19,7 @@ Fuentes locales: `rnc-web/OFFLINE_CONSULTATION.md`, `README.md`, `VISUALIZATIONS
 | Destino | Contenido y entregable |
 | --- | --- |
 | `rnc-backend` | Django, dominio estadístico, catálogos, cálculos, importación, auditoría, administración y publicación. Mantener las migraciones existentes. API pública de solo lectura sobre agregados aprobados. OpenAPI versionado, catálogo de errores y ejemplos sintéticos. Dockerfile del backend. |
-| `rnc-frontend` | Portal público, componentes de consulta, rutas, internacionalización, configuración offline, Web Worker, service worker y adaptadores de datos. Primera opción Svelte 5 y TypeScript, con SvelteKit estático si se adopta prerenderizado. Comparar con Vue sobre el mismo flujo. Dockerfile de la interfaz. |
+| `rnc-frontend` | Portal público, componentes de consulta, rutas, internacionalización, configuración offline, Web Worker, service worker y adaptadores de datos. Svelte 5 con TypeScript. Evaluar SvelteKit estático si se adopta prerenderizado. Vue queda como referencia del piloto. Dockerfile de la interfaz. |
 | `rnc-docker` | Compose, proxy, versiones compatibles de imágenes, configuración de ejemplo, guía de instalación y operación. Demo con datos sintéticos y perfil institucional con secretos, volúmenes, redes y permisos. Documentar despliegue con BD interna o servicio autorizado externo. |
 | `rnc-research` | Fuentes, requisitos, decisiones, evidencias de validación y registro de cambios de alcance. |
 
