@@ -1,5 +1,7 @@
 # Arquitectura y artefactos de diseño
 
+La propuesta de transición del portal, PostgreSQL y Compose se detalla en el [Roadmap de migración a tres repositorios](roadmap-migracion-tres-repositorios.md). La elección del frontend queda sujeta al piloto comparativo.
+
 ## Estado
 
 Se puede iniciar ahora el diseño conceptual y documentar supuestos. La [arquitectura evolutiva propuesta](arquitectura-evolutiva-rnc.md) fija módulos, contratos y escenarios de cambio; las decisiones afectadas por archivos reales, política de divulgación e infraestructura siguen provisionales.
