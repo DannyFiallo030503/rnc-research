@@ -1,8 +1,20 @@
 # Roadmap de migración del sitio web del RNC
 
-**Estado al 1 de diciembre de 2026.** Plan técnico previo a la migración. Repositorios confirmados por el responsable. Svelte 5 con TypeScript fue elegido para el portal público en [DEC-018](../07-decisiones/DEC-018-svelte-frontend-publico.md). PostgreSQL sigue sujeto a los criterios de salida. El acceso institucional, la política de divulgación y las mediciones siguen pendientes. Este plan no cambia el alcance académico ni autoriza publicar o mover datos reales.
+## Estado al 4 de diciembre de 2026
 
-## Inventario verificado
+La migración del explorador está integrada en `main` en los tres repositorios y funciona en el entorno local. Svelte 5 con TypeScript sirve `/consulta/` según [DEC-018](../07-decisiones/DEC-018-svelte-frontend-publico.md). Los filtros y la paginación conservan el documento. Django conserva la API, las exportaciones, las demás páginas públicas, la vista clásica y la administración. PostgreSQL se usa en el perfil administrativo de Compose. El perfil público lee los agregados de un montaje de solo lectura.
+
+| Repositorio | Integración en `main` | Documentación |
+| --- | --- | --- |
+| Django | [PR #1](https://github.com/DannyFiallo030503/rnc-backend/pull/1), `6366b44` | [Migración](https://github.com/DannyFiallo030503/rnc-backend/blob/main/MIGRACION.md) |
+| Svelte | [PR #1](https://github.com/DannyFiallo030503/rnc-frontend/pull/1), `6e76c7f` | [Paridad del explorador](https://github.com/DannyFiallo030503/rnc-frontend/blob/main/PARIDAD.md) |
+| Docker | [PR #1](https://github.com/DannyFiallo030503/rnc-docker/pull/1), `b212166` | [Arranque y operación local](https://github.com/DannyFiallo030503/rnc-docker/blob/main/OPERACION-LOCAL.md) |
+
+La validación local registró 68 pruebas de Django y 28 cotejos entre la vista clásica y Svelte en dos resoluciones. Chromium verificó, entre otros flujos, la dependencia provincia–municipio, las consultas sin recarga y las exportaciones. El ensayo offline usó un paquete ficticio para verificar reapertura, cálculo y rechazo fuera de cobertura. Compose arranca con `./levantar.sh` desde `rnc-docker`, según la estructura indicada en su guía de operación.
+
+Quedan pendientes la aprobación de los paquetes offline y su validación con datos autorizados, el cotejo institucional, el entorno de despliegue y el corte de producción. La integración del código y las pruebas locales no cambian el alcance académico ni autorizan publicar datos reales.
+
+## Inventario de partida al 1 de diciembre de 2026
 
 - Origen: `rnc-web`, `main` en `bc62b08` al revisar. Hay un archivo local sin seguimiento que queda fuera del inventario versionado. Antes de iniciar, revisar la rama de integración actual y fijar el SHA completo que se tomará como base.
 - Destinos: [rnc-backend](https://github.com/DannyFiallo030503/rnc-backend), [rnc-frontend](https://github.com/DannyFiallo030503/rnc-frontend) y [rnc-docker](https://github.com/DannyFiallo030503/rnc-docker). Consulta autenticada a GitHub: los tres son privados y tienen cero ramas. Quedan por configurar ramas, revisión, CI y permisos del registro de imágenes.
@@ -59,4 +71,4 @@ La API pública y el frontend se sirven bajo un mismo origen público mediante e
 
 ## Dependencias pendientes
 
-El responsable institucional debe validar alojamiento, dominios, red de administración, registro autorizado, respaldo, recuperación y acceso a datos reales. Se requiere la aprobación de divulgación para cada cobertura offline y el cotejo metodológico de resultados. Las pruebas y los ensayos de migración requieren una tarea autorizada y recursos aislados conforme a `CONCURRENCIA.md`. En la preparación de este roadmap se inspeccionaron código y documentación y se consultaron metadatos de GitHub. No se ejecutaron pruebas de aplicación ni se trasladaron archivos a los destinos.
+El responsable institucional debe validar alojamiento, dominios, red de administración, registro autorizado, respaldo, recuperación y acceso a datos reales. Se requiere la aprobación de divulgación para cada cobertura offline y el cotejo metodológico de resultados. Las pruebas y los ensayos de migración requieren una tarea autorizada y recursos aislados conforme a `CONCURRENCIA.md`. Las verificaciones locales observadas figuran en el estado de este documento.
